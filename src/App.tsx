@@ -1,6 +1,8 @@
 import { Routes, Route } from 'react-router-dom';
-import Test from '@/pages/Test';
-import CreatePage from '@/pages/task/CreatePage';
+
+// TODO 경로 @로 별칭 설정하기
+import Test from './pages/Test';
+import TaskCreatePage from './pages/task/taskCreatePage';
 
 const Home = () => (
   <div className='flex h-screen items-center justify-center'>
@@ -15,7 +17,7 @@ function App() {
 
       {/* 공통 컴포넌트 테스트용 페이지 */}
       <Route path='/test' element={<Test />} />
-      <Route path='/task/create' element={<CreatePage />} />
+      <Route path='/task/create' element={<TaskCreatePage />} />
     </Routes>
   );
 }
