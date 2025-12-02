@@ -117,10 +117,129 @@ const sections = [
   {
     title: 'Back Detail Bar',
     description:
-      '디테일 화면 상단바입니다. 좌측 back.svg, 우측 option-36.svg 아이콘(각 36px)을 쓰며 showBackButton/showOptionButton으로 노출을 제어합니다.',
+      '디테일 화면 상단바입니다. rightIcons props로 아이콘 조합을 선택할 수 있으며, save 아이콘일 때 isSaveDisabled로 상태를 제어합니다.',
     component: (
       <div className='w-full max-w-md rounded-3xl bg-grey-100 p-6'>
-        <BackDetailBar title='Title' />
+        <div className='flex flex-col gap-4'>
+          {/* Save 아이콘만 */}
+          <div>
+            <p className='mb-2 text-xs font-semibold text-grey-600'>
+              Save 아이콘 (enabled)
+            </p>
+            <BackDetailBar
+              title='할일 추가'
+              rightIcons='save'
+              isSaveDisabled={false}
+              onClickSave={() => alert('Save!')}
+            />
+          </div>
+
+          {/* Save 아이콘 disabled */}
+          <div>
+            <p className='mb-2 text-xs font-semibold text-grey-600'>
+              Save 아이콘 (disabled)
+            </p>
+            <BackDetailBar
+              title='할일 추가'
+              rightIcons='save'
+              isSaveDisabled={true}
+              onClickSave={() => alert('Save!')}
+            />
+          </div>
+
+          {/* Search 아이콘만 */}
+          <div>
+            <p className='mb-2 text-xs font-semibold text-grey-600'>
+              Search 아이콘만
+            </p>
+            <BackDetailBar
+              title='검색'
+              rightIcons='search'
+              onClickSearch={() => alert('Search!')}
+            />
+          </div>
+
+          {/* Option 아이콘만 */}
+          <div>
+            <p className='mb-2 text-xs font-semibold text-grey-600'>
+              Option 아이콘만
+            </p>
+            <BackDetailBar
+              title='상세'
+              rightIcons='option'
+              onClickOption={() => alert('Option!')}
+            />
+          </div>
+
+          {/* Save + Option */}
+          <div>
+            <p className='mb-2 text-xs font-semibold text-grey-600'>
+              Save + Option (enabled)
+            </p>
+            <BackDetailBar
+              title='할일 수정'
+              rightIcons={['save', 'option']}
+              isSaveDisabled={false}
+              onClickSave={() => alert('Save!')}
+              onClickOption={() => alert('Option!')}
+            />
+          </div>
+
+          {/* Save + Option (disabled) */}
+          <div>
+            <p className='mb-2 text-xs font-semibold text-grey-600'>
+              Save + Option (disabled)
+            </p>
+            <BackDetailBar
+              title='할일 수정'
+              rightIcons={['save', 'option']}
+              isSaveDisabled={true}
+              onClickSave={() => alert('Save!')}
+              onClickOption={() => alert('Option!')}
+            />
+          </div>
+
+          {/* Search + Option */}
+          <div>
+            <p className='mb-2 text-xs font-semibold text-grey-600'>
+              Search + Option
+            </p>
+            <BackDetailBar
+              title='할일 목록'
+              rightIcons={['search', 'option']}
+              onClickSearch={() => alert('Search!')}
+              onClickOption={() => alert('Option!')}
+            />
+          </div>
+
+          {/* Save + Search + Option */}
+          <div>
+            <p className='mb-2 text-xs font-semibold text-grey-600'>
+              Save + Search + Option
+            </p>
+            <BackDetailBar
+              title='복잡한 화면'
+              rightIcons={['save', 'search', 'option']}
+              isSaveDisabled={false}
+              onClickSave={() => alert('Save!')}
+              onClickSearch={() => alert('Search!')}
+              onClickOption={() => alert('Option!')}
+            />
+          </div>
+
+          {/* Back 버튼 없음 */}
+          <div>
+            <p className='mb-2 text-xs font-semibold text-grey-600'>
+              Back 버튼 없음 (showBackButton=false)
+            </p>
+            <BackDetailBar
+              title='Back 없는 화면'
+              showBackButton={false}
+              rightIcons='option'
+              onClickOption={() => alert('Option!')}
+            />
+          </div>
+        </div>
       </div>
     ),
   },
