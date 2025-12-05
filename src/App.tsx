@@ -1,5 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
-import Test from './pages/Test';
+import Test from './pages/test';
 
 const Home = () => (
   <div className='flex h-screen items-center justify-center'>
